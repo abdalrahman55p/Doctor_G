@@ -33,12 +33,12 @@ A Flutter medical appointment and doctor discovery application (`doctor_g`) buil
 
 Expected image assets under `assets/images/`:
 
-* `assets/images/profile.jpg`
-* `assets/images/medical.png`
-* `assets/images/dr.pankaj.png`
-* `assets/images/DoctorG.png`
-* `assets/images/dr.pankaj2.png`
-* `assets/images/dr.pankaj3.png`
+![Profile](assets/images/profile.jpg)
+![Medical Center](assets/images/medical.png)
+![Dr. Pankaj](assets/images/dr.pankaj.png)
+![DoctorG](assets/images/DoctorG.png)
+![Dr. Pankaj 2](assets/images/dr.pankaj2.png)
+![Dr. Pankaj 3](assets/images/dr.pankaj3.png)
 
 Core and screen modules:
 
