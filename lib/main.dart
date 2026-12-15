@@ -1,6 +1,4 @@
 import 'package:doctor_g/screens/onboarding_screen.dart';
-import 'package:doctor_g/screens/payment_screen.dart';
-import 'package:doctor_g/screens/payment_success_screen.dart';
 import 'package:flutter/material.dart';
 import 'core/app_colors.dart';
 import 'core/app_styles.dart';

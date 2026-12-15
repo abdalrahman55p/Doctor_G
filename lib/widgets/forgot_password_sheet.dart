@@ -92,7 +92,7 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
           SizedBox(height: 22),
           PrimaryButton(
             title: 'Continue',
-            color: AppColors.e5A88C6,
+            color: btnColor,
             onPressed: () {
               widget.onContinue(emailController.text.trim());
             },

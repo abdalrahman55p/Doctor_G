@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../core/app_colors.dart';
 import '../core/app_styles.dart';
+import '../widgets/category_chip.dart';
+import '../widgets/nav_item.dart';
 import 'all_doctors_screen.dart';
 import 'appointment_screen.dart';
 import 'select_date_time_screen.dart';
@@ -69,7 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
             height: 52,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: Color(0xFFE8EEF7),
+              color: AppColors.background,
             ),
             child: ClipOval(
               child: Image.asset(
@@ -181,7 +183,7 @@ class _HomeScreenState extends State<HomeScreen> {
               Container(
                 height: 52,
                 decoration: BoxDecoration(
-                  color: Color(0xFFF3F4F6),
+                  color: AppColors.surfaceAlt,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: TextField(
@@ -273,7 +275,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     height: 8,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: isActive ? mainColor : Color(0xFFD1D5DB),
+                      color: isActive ? mainColor : AppColors.iconInactive,
                     ),
                   );
                 }),
@@ -326,7 +328,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   itemCount: categoryItems.length,
                   separatorBuilder: (context, index) => SizedBox(width: 12),
                   itemBuilder: (context, index) {
-                    return _buildCategoryChip(categoryItems[index], mainColor);
+                    return CategoryChip(title: categoryItems[index], mainColor: mainColor);
                   },
                 ),
               ),
@@ -375,7 +377,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     width: double.infinity,
                     padding: EdgeInsets.fromLTRB(136, 14, 14, 16),
                     decoration: BoxDecoration(
-                      color: Color(0xFFDCE5F2),
+                      color: AppColors.surfaceBlue,
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: Column(
@@ -417,7 +419,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             fontFamily: AppStyles.fontFamily,
                             fontSize: 12,
                             height: 1.35,
-                            color: Color(0xFF6B7280),
+                            color: AppColors.textMuted,
                           ),
                         ),
                         SizedBox(height: 14),
@@ -467,7 +469,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               children: [
                                 Icon(
                                   Icons.star,
-                                  color: Color(0xFFF59E0B),
+                                  color: AppColors.warning,
                                   size: 18,
                                 ),
                                 SizedBox(width: 4),
@@ -512,79 +514,60 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            _buildNavItem(0, Icons.home_outlined, mainColor),
-            _buildNavItem(1, Icons.access_time, mainColor),
-            _buildNavItem(2, Icons.chat_bubble_outline, mainColor),
-            _buildNavItem(3, Icons.account_circle_outlined, mainColor),
+            NavItem(
+              icon: Icons.home_outlined,
+              isSelected: currentIndex == 0,
+              mainColor: mainColor,
+              onTap: () => _onNavTap(0, mainColor),
+            ),
+            NavItem(
+              icon: Icons.access_time,
+              isSelected: currentIndex == 1,
+              mainColor: mainColor,
+              onTap: () => _onNavTap(1, mainColor),
+            ),
+            NavItem(
+              icon: Icons.chat_bubble_outline,
+              isSelected: currentIndex == 2,
+              mainColor: mainColor,
+              onTap: () => _onNavTap(2, mainColor),
+            ),
+            NavItem(
+              icon: Icons.account_circle_outlined,
+              isSelected: currentIndex == 3,
+              mainColor: mainColor,
+              onTap: () => _onNavTap(3, mainColor),
+            ),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildCategoryChip(String title, Color mainColor) {
-    return Container(
-      width: 132,
-      decoration: BoxDecoration(
-        color: mainColor,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Center(
-        child: Text(
-          title,
-          style: TextStyle(
-            fontFamily: AppStyles.fontFamily,
-            fontSize: 16,
-            fontWeight: FontWeight.w500,
-            color: AppColors.white,
+  void _onNavTap(int index, Color mainColor) {
+    setState(() {
+      currentIndex = index;
+    });
+    if (index == 1) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => SelectDateTimeScreen(
+            primaryColor: mainColor,
+            backgroundColor: widget.backgroundColor ?? AppColors.white,
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildNavItem(int index, IconData icon, Color mainColor) {
-    bool isSelected = currentIndex == index;
-    return GestureDetector(
-      onTap: () {
-        setState(() {
-          currentIndex = index;
-        });
-        if (index == 1) {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => SelectDateTimeScreen(
-                primaryColor: mainColor,
-                backgroundColor: widget.backgroundColor ?? AppColors.white,
-              ),
-            ),
-          );
-        } else if (index == 3) {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => AppointmentScreen(
-                primaryColor: mainColor,
-                backgroundColor: widget.backgroundColor ?? AppColors.white,
-              ),
-            ),
-          );
-        }
-      },
-      child: Container(
-        width: 46,
-        height: 46,
-        decoration: BoxDecoration(
-          color: isSelected ? mainColor : Colors.transparent,
-          borderRadius: BorderRadius.circular(10),
+      );
+    } else if (index == 3) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => AppointmentScreen(
+            primaryColor: mainColor,
+            backgroundColor: widget.backgroundColor ?? AppColors.white,
+          ),
         ),
-        child: Icon(
-          icon,
-          color: isSelected ? AppColors.white : AppColors.black,
-          size: 24,
-        ),
-      ),
-    );
+      );
+    }
   }
 }
