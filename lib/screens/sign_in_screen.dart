@@ -1,6 +1,6 @@
 import 'package:doctor_g/widgets/forgot_password_sheet.dart';
 import 'package:flutter/material.dart';
-import '../core/app_colors.dart';
+import '../theme/app_colors.dart';
 import '../core/app_styles.dart';
 import '../widgets/custom_text_field.dart';
 import '../widgets/primary_button.dart';

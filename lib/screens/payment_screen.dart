@@ -1,7 +1,7 @@
 
 
 import 'package:flutter/material.dart';
-import '../core/app_colors.dart';
+import '../theme/app_colors.dart';
 import '../core/app_styles.dart';
 import 'payment_success_screen.dart';
 

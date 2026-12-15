@@ -1,6 +1,6 @@
 import 'dart:core';
 import 'package:flutter/material.dart';
-import '../core/app_colors.dart';
+import '../theme/app_colors.dart';
 import '../core/app_styles.dart';
 import 'appointment_screen.dart';
 import 'home_screen.dart';

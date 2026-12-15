@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../core/app_colors.dart';
+import '../theme/app_colors.dart';
 import '../core/app_styles.dart';
 import '../widgets/category_chip.dart';
 import '../widgets/nav_item.dart';
